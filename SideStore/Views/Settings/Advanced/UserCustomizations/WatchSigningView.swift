@@ -31,11 +31,11 @@ struct WatchSigningView: View {
                 if isSigning {
                     ProgressView("Signing watch app…")
                 } else {
-                    Button("Choose IPA") { isImporting = true }
+                    SwiftUI.Button("Choose IPA") { isImporting = true }
                         .disabled(watchID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
                 if export != nil {
-                    Button("Share signed watch IPA") { isSharing = true }
+                    SwiftUI.Button("Share signed watch IPA") { isSharing = true }
                 }
                 Text("Exports the signed watch bundle for a separate installation tool. This screen does not install or refresh apps.")
                     .font(.footnote)
@@ -56,7 +56,7 @@ struct WatchSigningView: View {
             get: { errorMessage != nil },
             set: { if !$0 { errorMessage = nil } }
         )) {
-            Button("OK", role: .cancel) {}
+            SwiftUI.Button("OK", role: .cancel) {}
         } message: {
             Text(errorMessage ?? "")
         }

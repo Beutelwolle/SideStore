@@ -20,7 +20,7 @@ jobs:
   build:
     name: Build and upload SideStore
     if: ${{ github.event.pull_request.draft == false }}
-    runs-on: ${{ github.repository == 'Beutelwolle/SideStore' && github.head_ref == 'codex/watch-signing-test' && 'macos-15' || 'xcode-27' }}
+    runs-on: ${{ github.repository == 'Beutelwolle/SideStore' && github.head_ref == 'codex/watch-signing-test' && 'macos-26-intel' || 'xcode-27' }}
 
     steps:
       - uses: actions/checkout@v4
@@ -40,9 +40,10 @@ jobs:
           echo "MARKETING_VERSION=$NORMALIZED_VERSION" | tee -a $GITHUB_ENV
 
       - name: Setup Xcode
+        if: github.repository != 'Beutelwolle/SideStore' || github.head_ref != 'codex/watch-signing-test'
         uses: maxim-lobanov/setup-xcode@v1.6.0
         with:
-          xcode-version: ${{ github.repository == 'Beutelwolle/SideStore' && github.head_ref == 'codex/watch-signing-test' && '26.3' || '27.2' }}
+          xcode-version: "27.2"
 
       - name: Restore Cache (exact)
         id: xcode-cache-exact

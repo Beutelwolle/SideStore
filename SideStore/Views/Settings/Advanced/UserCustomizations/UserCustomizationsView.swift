@@ -80,6 +80,11 @@ struct UserCustomizationsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
+                NavigationLink(destination: WatchSigningView()) {
+                    Label("Watch signing (test)", systemImage: "applewatch")
+                        .padding(.horizontal, 16)
+                }
+
                 // Section 0: APPEARANCE & THEMES
                 VStack(alignment: .leading, spacing: 8) {
                     Text("APPEARANCE & THEMES")
